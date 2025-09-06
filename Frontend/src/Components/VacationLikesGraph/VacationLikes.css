@@ -1,0 +1,52 @@
+.admin-page {
+  position: relative;
+}
+
+.admin-page h2 {
+  color: white;
+  font-family: "Michroma", sans-serif;
+    /* font-weight: bold; */
+    font-style: normal;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(45deg, #00ff0d, #00f7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.export-button {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.export-button:hover {
+  background-color: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.export-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+@font-face {
+    font-family: "Michroma";
+    src: url("../../../assets/Fonts/Michroma-Regular.ttf") format("truetype");
+    font-weight: bolder;
+    font-style: normal;
+}

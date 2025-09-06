@@ -1,0 +1,160 @@
+.About {
+  color: rgb(0, 0, 0);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.About > div:first-child {
+  background: rgba(0, 55, 255, 0.483);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 3rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.About h1 {
+  font-size: 3rem;
+  font-family: "Michroma", sans-serif;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, #ffd700, #ffb651);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.About h2 {
+  font-size: 2rem;
+  font-family: "Michroma", sans-serif;
+  margin: 2rem 0 1rem 0;
+  background: linear-gradient(45deg, #ffcc00, #e5ff00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.About p {
+  font-size: 1.2rem;
+  font-family: "Michroma", sans-serif;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  opacity: 0.9;
+  text-align: left;
+}
+
+.About ul {
+  background: rgba(0, 55, 255, 0.483);
+  text-align: left;
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.About ul h2 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.About li {
+  font-family: "Michroma", sans-serif;
+  display: flex;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  opacity: 0.9;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.About li:before {
+  content: "🏖️";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1rem;
+}
+
+.About li:nth-child(even):before {
+  content: "✈️";
+}
+.About li:nth-child(odd):before {
+  content: "🌍";
+}
+.About li:nth-child(2n):before {
+  content: "🏝️";
+}
+
+.About li:nth-child(3n):before {
+  content: "🌅";
+}
+
+.About li:nth-child(4n):before {
+  content: "🏞️";
+}
+
+.About li:nth-child(5n):before {
+  content: "🌊";
+}
+.About li:nth-child(6n):before {
+  content: "🏔️";
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .About {
+    padding: 1rem;
+  }
+
+  .About > div:first-child {
+    padding: 2rem;
+  }
+
+  .About h1 {
+    font-size: 2.5rem;
+  }
+
+  .About h2 {
+    font-size: 1.5rem;
+  }
+
+  .About p {
+    font-size: 1.1rem;
+  }
+
+  .About li {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .About h1 {
+    font-size: 2rem;
+  }
+
+  .About h2 {
+    font-size: 1.3rem;
+  }
+
+  .About p {
+    font-size: 1rem;
+  }
+
+  .About > div:first-child {
+    padding: 1.5rem;
+  }
+}

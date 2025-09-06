@@ -1,0 +1,12 @@
+.Register>h2 {
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.Register form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: auto;
+}
+

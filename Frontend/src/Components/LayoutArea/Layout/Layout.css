@@ -1,0 +1,101 @@
+.Layout {
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 80px 1fr; /* Changed from: 80px 1fr 60px */
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-image: url("../../../assets/Images/main-wallpaper.jpg");
+  position: relative;
+}
+
+.Layout::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: -1;
+}
+
+header {
+  grid-column: span 2;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 138, 251, 0.95),
+    rgba(13, 246, 192, 0.85)
+  );
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+aside {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 138, 251, 0.95),
+    rgba(0, 234, 255, 0.9)
+  );
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.05);
+}
+
+main {
+  overflow: auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* Remove or comment out the footer styles */
+/*
+footer {
+  grid-column: span 2;
+  background: linear-gradient(
+    135deg,
+      rgba(0, 159, 251, 0.95),
+    rgba(0, 123, 255, 0.9)
+  );
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+}
+*/
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .Layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 80px auto 1fr; /* Changed from: 80px auto 1fr 60px */
+  }
+
+  aside {
+    grid-row: 2;
+    grid-column: 1;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Remove footer from responsive layout */
+  /*
+  header,
+  footer {
+    grid-column: 1;
+  }
+  */
+
+  header {
+    grid-column: 1;
+  }
+
+  main {
+    grid-row: 3;
+    padding: 20px;
+  }
+}

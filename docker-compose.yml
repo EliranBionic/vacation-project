@@ -1,0 +1,57 @@
+services:
+  database-service:
+    image: eliran55/database-image:1.0
+    build: ./Database
+    container_name: database-container
+    restart: unless-stopped
+    volumes:
+      - vacation-project-volume:/var/lib/mysql
+
+    environment:
+      MYSQL_HOST: localhost
+      MYSQL_USER: Alice
+      MYSQL_PASSWORD: Wonderland
+      MYSQL_DATABASE: vacation-project
+      MYSQL_ROOT_PASSWORD: Wonderland
+      
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+# -----------------------------------------------------
+  backend-service:
+    depends_on:
+      database-service:
+        condition: service_healthy
+    image: eliran55/backend-image:1.0
+    build: ./Backend
+    container_name: backend-container
+    ports:
+      - 4000:4000
+    restart: unless-stopped
+    volumes:
+      - image-volume:/app/src/1-assets/images
+    environment:
+      MYSQL_HOST: database-service
+      MYSQL_USER: Alice
+      MYSQL_PASSWORD: Wonderland
+      MYSQL_DATABASE: vacation-project
+  #-------------------------------------------------------
+
+  frontend-service:
+    depends_on:
+      - backend-service
+    # image name
+    image: eliran55/frontend-image:1.0
+    build: ./Frontend
+    container_name: frontend-container
+    ports:
+      - 80:5173
+    restart: unless-stopped
+
+#---------------------------------------------------------
+# list all named volumes
+volumes:
+    vacation-project-volume:
+    image-volume:

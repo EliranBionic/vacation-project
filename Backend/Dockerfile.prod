@@ -1,0 +1,22 @@
+FROM node:20-alpine3.19 AS compilation-stage
+
+RUN npm i -g typescript
+WORKDIR /tmp
+COPY package.json /tmp
+RUN npm image
+COPY . /tmp
+# compile typescript files to javascript files , create build folder
+RUN tsc
+#----------------------------------------------------
+# second image for the production stage - uses the first image and overruns it:
+FROM node:20-alpine3.19 AS production-stage
+WORKDIR /app
+# copy final production files 
+COPY --from=compilation-stage /tmp/package.json /app
+COPY --from=compilation-stage /tmp/.env /app    
+COPY --from=compilation-stage /tmp/build /app 
+# restore node_moudels but  only depencencies and not devDependencies section:
+RUN npm i --omit=dev
+# --------------------------------------
+# when container starts - which command runs app
+ENTRYPOINT node /app/app.js

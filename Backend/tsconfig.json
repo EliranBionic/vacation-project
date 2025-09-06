@@ -1,0 +1,11 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "moduleResolution": "nodenext",
+        "module": "NodeNext",
+        "esModuleInterop": true, // enable import/export 
+        "outDir": "build",
+        // "module": "CommonJS",
+        "removeComments": true
+    }
+}
